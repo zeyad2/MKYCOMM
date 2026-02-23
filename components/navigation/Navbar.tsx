@@ -7,7 +7,7 @@ import MobileMenu from './MobileMenu';
 
 const navItems = [
   { label: 'MeetMKYCOMM', href: '/meetmkycomm' },
-  { label: 'Our Work', href: '#work' },
+  { label: 'Our Work', href: '/our-work' },
   { label: 'Our Savvy', href: '#savvy' },
   { label: 'Careers', href: '#careers' },
   { label: 'Blogs', href: '#blogs' },
