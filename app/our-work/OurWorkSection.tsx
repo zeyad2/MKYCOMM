@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 type Project = {
   id: number;
@@ -149,47 +150,55 @@ export default function OurWorkSection() {
       <div className="hidden lg:block">
         <div className="mx-auto max-w-[1440px] px-[120px] pt-[56px] pb-[56px]">
           {/* Section Header */}
-          <div className="flex flex-col gap-[12px] mb-[32px]">
-            <div className="flex gap-[12px] items-center">
-              <div
-                className="rounded-full shrink-0 bg-[#FFE70B]"
-                style={{ width: 32.972, height: 32 }}
-                aria-hidden="true"
-              />
-              <h1 className="font-montserrat font-bold text-[36px] leading-[1.05] text-white m-0">
-                Our Work
-              </h1>
+          <RevealOnScroll animation="fade-up" duration={0.8}>
+            <div className="flex flex-col gap-[12px] mb-[32px]">
+              <div className="flex gap-[12px] items-center">
+                <div
+                  className="rounded-full shrink-0 bg-[#FFE70B]"
+                  style={{ width: 32.972, height: 32 }}
+                  aria-hidden="true"
+                />
+                <h1 className="font-montserrat font-bold text-[36px] leading-[1.05] text-white m-0">
+                  Our Work
+                </h1>
+              </div>
+              <p
+                className="font-montserrat font-normal text-[20px] leading-[1.5] text-[#797979] m-0 mb-12"
+                style={{ maxWidth: '504.5px' }}
+              >
+                Explore the diverse range of projects that demonstrate our creativity and expertise
+              </p>
             </div>
-            <p
-              className="font-montserrat font-normal text-[20px] leading-[1.5] text-[#797979] m-0 mb-12"
-              style={{ maxWidth: '504.5px' }}
-            >
-              Explore the diverse range of projects that demonstrate our creativity and expertise
-            </p>
-          </div>
+          </RevealOnScroll>
 
           {/* 3-column masonry grid */}
           <div className="flex gap-[24px] items-start">
             {/* Column 1 — no top offset */}
-            <div className="flex-1 flex flex-col gap-[32px]">
-              {currentDesktopData.col1.map((p) => (
-                <ProjectCard key={p.id} {...p} />
-              ))}
-            </div>
+            <RevealOnScroll animation="slide-right" delay={0.2} duration={0.8} className="flex-1">
+              <div className="flex flex-col gap-[32px]">
+                {currentDesktopData.col1.map((p) => (
+                  <ProjectCard key={p.id} {...p} />
+                ))}
+              </div>
+            </RevealOnScroll>
 
             {/* Column 2 — 80px top offset */}
-            <div className="flex-1 flex flex-col gap-[32px] pt-[80px]">
-              {currentDesktopData.col2.map((p) => (
-                <ProjectCard key={p.id} {...p} />
-              ))}
-            </div>
+            <RevealOnScroll animation="fade-up" delay={0.3} duration={0.8} className="flex-1">
+              <div className="flex flex-col gap-[32px] pt-[80px]">
+                {currentDesktopData.col2.map((p) => (
+                  <ProjectCard key={p.id} {...p} />
+                ))}
+              </div>
+            </RevealOnScroll>
 
             {/* Column 3 — no top offset */}
-            <div className="flex-1 flex flex-col gap-[32px]">
-              {currentDesktopData.col3.map((p) => (
-                <ProjectCard key={p.id} {...p} />
-              ))}
-            </div>
+            <RevealOnScroll animation="slide-left" delay={0.4} duration={0.8} className="flex-1">
+              <div className="flex flex-col gap-[32px]">
+                {currentDesktopData.col3.map((p) => (
+                  <ProjectCard key={p.id} {...p} />
+                ))}
+              </div>
+            </RevealOnScroll>
           </div>
 
           {/* Pagination */}
@@ -222,37 +231,43 @@ export default function OurWorkSection() {
       <div className="lg:hidden">
         <div className="px-[24px] pt-[32px] pb-[32px]">
           {/* Section Header */}
-          <div className="flex flex-col gap-[8px] mb-[24px]">
-            <div className="flex gap-[6px] items-center">
-              <div
-                className="rounded-full shrink-0 bg-[#FFE70B]"
-                style={{ width: 16, height: 16 }}
-                aria-hidden="true"
-              />
-              <h1 className="font-montserrat font-bold text-[26px] leading-[1.05] text-white m-0">
-                Our Work
-              </h1>
+          <RevealOnScroll animation="fade-up" duration={0.8}>
+            <div className="flex flex-col gap-[8px] mb-[24px]">
+              <div className="flex gap-[6px] items-center">
+                <div
+                  className="rounded-full shrink-0 bg-[#FFE70B]"
+                  style={{ width: 16, height: 16 }}
+                  aria-hidden="true"
+                />
+                <h1 className="font-montserrat font-bold text-[26px] leading-[1.05] text-white m-0">
+                  Our Work
+                </h1>
+              </div>
+              <p className="font-montserrat font-normal text-[12px] leading-[1.5] text-[#797979] m-0">
+                Explore the diverse range of projects that demonstrate our creativity and expertise
+              </p>
             </div>
-            <p className="font-montserrat font-normal text-[12px] leading-[1.5] text-[#797979] m-0">
-              Explore the diverse range of projects that demonstrate our creativity and expertise
-            </p>
-          </div>
+          </RevealOnScroll>
 
           {/* 2-column masonry grid */}
           <div className="flex gap-[16px] items-start">
             {/* Column 1 — no top offset */}
-            <div className="flex-1 flex flex-col gap-[16px]">
-              {currentMobileData.col1.map((p) => (
-                <ProjectCard key={p.id} {...p} isMobile />
-              ))}
-            </div>
+            <RevealOnScroll animation="slide-right" delay={0.2} duration={0.8} className="flex-1">
+              <div className="flex flex-col gap-[16px]">
+                {currentMobileData.col1.map((p) => (
+                  <ProjectCard key={p.id} {...p} isMobile />
+                ))}
+              </div>
+            </RevealOnScroll>
 
             {/* Column 2 — 56px top offset */}
-            <div className="flex-1 flex flex-col gap-[16px] pt-[56px]">
-              {currentMobileData.col2.map((p) => (
-                <ProjectCard key={p.id} {...p} isMobile />
-              ))}
-            </div>
+            <RevealOnScroll animation="slide-left" delay={0.3} duration={0.8} className="flex-1">
+              <div className="flex flex-col gap-[16px] pt-[56px]">
+                {currentMobileData.col2.map((p) => (
+                  <ProjectCard key={p.id} {...p} isMobile />
+                ))}
+              </div>
+            </RevealOnScroll>
           </div>
 
           {/* Pagination */}
