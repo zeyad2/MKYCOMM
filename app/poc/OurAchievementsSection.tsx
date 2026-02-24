@@ -238,7 +238,7 @@ function MobileCard({
 /* ── Section ───────────────────────────────────────────────────────────────── */
 export default function OurAchievementsSection() {
   return (
-    <section style={{ backgroundColor: '#000000', width: '100%' }}>
+    <section className="relative z-20" style={{ backgroundColor: '#000000', width: '100%' }}>
       {/* ── Desktop (≥ 1024px) ── */}
       <div className="hidden lg:block" style={{ paddingTop: 48, paddingBottom: 56 }}>
         {/* Heading */}

@@ -47,7 +47,7 @@ body, html {
 }
 
 html {
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth removed — conflicts with GSAP ScrollTrigger scrub */
 }
 
 body {

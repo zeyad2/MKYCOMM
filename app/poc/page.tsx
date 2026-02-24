@@ -18,8 +18,8 @@ export default function POCPage() {
         <Navbar />
         <POCHeroSection />
       </div>
+      <OurMagazineSection />
       <OurAchievementsSection />
-      {/* <OurMagazineSection /> */}
       <OurVisionSection />
       <LetsTalkSection />
       <FooterSection />

@@ -1,108 +1,351 @@
 'use client';
-
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+
+import gsap from 'gsap';
+
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { useGSAP } from '@gsap/react';
+
 import Image from 'next/image';
 
+
+
+gsap.registerPlugin(ScrollTrigger);
+
+
+
+// ─── Card Data ────────────────────────────────────────────────
+
 const CARDS = [
+
   {
+
     title: "What's POC",
+
     text: "People of Cairo is where we get to say what we all want to say. POC is a lifestyle magazine, speaking to those who believe they don't belong, living on the bright streets of Cairo.",
+
     image: '/poc/img1.png',
-    color: '#FFE70B'
+
+    dotColor: '#FFE70B',
+
   },
+
   {
+
     title: 'Why we exist?',
+
     text: "MKYCOMM was built by nomads, and having absolutely no power or control, we came to build our channel to speak up and let people know what we seek to achieve.",
+
     image: '/poc/img2.png',
-    color: '#000FFF'
+
+    dotColor: '#000FFF',
+
   },
+
   {
+
     title: 'What we Bring You',
+
     text: "We discuss everything we see worth looking at, with our people in mind. Mainly around music, business, fashion, food, and ideologies.",
+
     image: '/poc/img3.png',
-    color: '#FFE70B'
+
+    dotColor: '#FFE70B',
+
   },
+
 ];
 
+
+
+// ─── Tunables ─────────────────────────────────────────────────
+
+const STACK_GAP = 60;            // px of title bar left visible per stacked card
+const STACK_GAP_MOBILE = 44;     // smaller gap on mobile
+
+const SCROLL_VH_PER_CARD = 80; // vh of scroll per card transition (lower = quicker)
+
+
+
 export default function OurMagazineSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"] // Animation starts when section top hits viewport top
-  });
 
-  // Card Settings
-  const CARD_HEIGHT = 500;
-  const STACK_GAP = 80; // How much of the title bar stays visible
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-  // Mapping the scroll:
-  // Card 1 stays static.
-  // Card 2: Moves from 100% down to STACK_GAP during the first half of scroll
-  const card2Y = useTransform(scrollYProgress, [0.1, 0.45], ["100vh", `${STACK_GAP}px`]);
-  
-  // Card 3: Moves from 100% down to STACK_GAP * 2 during the second half
-  const card3Y = useTransform(scrollYProgress, [0.55, 0.9], ["100vh", `${STACK_GAP * 2}px`]);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Optional: Scale down background cards slightly as they get covered
-  const card1Scale = useTransform(scrollYProgress, [0.1, 0.45], [1, 0.95]);
-  const card2Scale = useTransform(scrollYProgress, [0.55, 0.9], [1, 0.95]);
+
+
+  // Scroll runway: 100vh for the viewport + scroll distance for each card transition
+  const scrollDistance = (CARDS.length - 1) * SCROLL_VH_PER_CARD; // only transitions between cards
+  const totalHeight = `${100 + scrollDistance}vh`;
+
+
+
+  useGSAP(
+
+    () => {
+
+      const section = sectionRef.current;
+
+      if (!section) return;
+
+
+
+      const isMobile = window.innerWidth < 768;
+
+      const gap = isMobile ? STACK_GAP_MOBILE : STACK_GAP;
+
+
+
+      const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
+
+      if (cards.length < 2) return;
+
+      // Explicit scroll distance in px — keeps pin and section height in sync
+      const pinDistance = (cards.length - 1) * SCROLL_VH_PER_CARD * window.innerHeight / 100;
+
+      // ── Master timeline pinned to the section ──────────────
+
+      const tl = gsap.timeline({
+
+        scrollTrigger: {
+
+          trigger: section,
+
+          start: 'top top',
+
+          end: `+=${pinDistance}`,
+
+          pin: '.magazine-pin-container',
+
+          scrub: 1,
+
+          // Uncomment for debug:
+
+          // markers: true,
+
+        },
+
+      });
+
+
+
+      // For each card after the first, create slide-up + compress-previous
+
+      for (let i = 1; i < cards.length; i++) {
+
+        const enteringCard = cards[i];
+
+        const coveredCard = cards[i - 1];
+
+        const coveredBody = coveredCard.querySelector('.card-body') as HTMLElement;
+
+
+
+        // Position label: e.g. "slideCard2" so we can sequence them
+
+        const label = `card${i}`;
+
+
+
+        // 1) Slide the entering card up from below the viewport to its stacked position
+
+        tl.fromTo(
+
+          enteringCard,
+
+          { yPercent: 100 },
+
+          {
+
+            yPercent: 0,
+
+            y: gap * i,
+
+            duration: 1,
+
+            ease: 'none',
+
+          },
+
+          label,
+
+        );
+
+
+
+        // 2) Compress the card being covered: fade + scale its body content
+
+        tl.to(
+
+          coveredBody,
+
+          {
+
+            opacity: 0,
+
+            scale: 0.92,
+
+            duration: 0.6,
+
+            ease: 'power1.in',
+
+          },
+
+          label,
+
+        );
+
+
+
+        // 3) Slightly scale down the covered card for depth
+
+        tl.to(
+
+          coveredCard,
+
+          {
+
+            scale: 1 - i * 0.03,
+
+            duration: 1,
+
+            ease: 'none',
+
+          },
+
+          label,
+
+        );
+
+
+
+        // Tighter spacing between card transitions
+
+        tl.addLabel(`after${i}`, `>${0.1}`);
+
+      }
+
+    },
+
+    { scope: sectionRef, dependencies: [] },
+
+  );
+
+
 
   return (
-    <section 
-      ref={containerRef} 
-      className="relative bg-black" 
-      style={{ height: '400vh' }} // Increased height = slower/more controlled scroll
+
+    <section
+
+      ref={sectionRef}
+
+      className="relative z-10 bg-black"
+
+      style={{ height: totalHeight }}
+
     >
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-        <div className="relative w-full max-w-5xl h-[600px] mx-auto px-4">
-          
-          {/* CARD 1 (Bottom-most) */}
-          <motion.div 
-            style={{ scale: card1Scale, zIndex: 1 }}
-            className="absolute inset-0 bg-[#141414] rounded-3xl border border-white/10 p-8 flex gap-8"
-          >
-            <CardLayout card={CARDS[0]} />
-          </motion.div>
 
-          {/* CARD 2 */}
-          <motion.div 
-            style={{ y: card2Y, scale: card2Scale, zIndex: 2 }}
-            className="absolute inset-0 bg-[#141414] rounded-3xl border border-white/10 p-8 flex gap-8 shadow-[-20px_-20px_50px_rgba(0,0,0,0.8)]"
-          >
-            <CardLayout card={CARDS[1]} />
-          </motion.div>
+      {/* This inner container gets pinned */}
 
-          {/* CARD 3 (Top-most) */}
-          <motion.div 
-            style={{ y: card3Y, zIndex: 3 }}
-            className="absolute inset-0 bg-[#141414] rounded-3xl border border-white/10 p-8 flex gap-8 shadow-[-20px_-20px_50px_rgba(0,0,0,0.8)]"
-          >
-            <CardLayout card={CARDS[2]} />
-          </motion.div>
+      <div className="magazine-pin-container h-screen w-full flex items-center justify-center">
+
+        <div className="relative w-full max-w-4xl mx-auto px-4 h-[400px] md:h-[440px] lg:h-[480px]">
+
+          {CARDS.map((card, i) => (
+
+            <div
+
+              key={card.title}
+
+              ref={(el) => { cardsRef.current[i] = el; }}
+
+              className="absolute inset-0 rounded-3xl border border-white/10 bg-[#141414] shadow-[0_-10px_40px_rgba(0,0,0,0.6)] will-change-transform flex flex-col"
+
+              style={{
+
+                zIndex: i + 1,
+
+                ...(i === 0 ? {} : { transform: 'translateY(100%)' }),
+
+              }}
+
+            >
+
+              {/* ── Title bar (always visible when stacked) ── */}
+
+              <div className="card-header flex items-center gap-3 md:gap-4 px-5 md:px-6 pt-4 md:pt-5 pb-1">
+
+                <span
+
+                  className="w-3 h-3 md:w-3.5 md:h-3.5 rounded-full shrink-0"
+
+                  style={{ backgroundColor: card.dotColor }}
+
+                />
+
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white truncate">
+
+                  {card.title}
+
+                </h2>
+
+              </div>
+
+              {/* ── Body ── */}
+
+              <div className="card-body relative flex-1 origin-top">
+
+                {/* ── Mobile layout: bg image + overlay + text on top ── */}
+                <div className="md:hidden relative h-full">
+                  <div className="absolute inset-0 rounded-b-3xl overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="100vw"
+                    />
+                    <div className="absolute inset-0 bg-black/70" />
+                  </div>
+                  <div className="relative z-10 flex flex-col justify-end h-full px-5 pb-5">
+                    <p className="text-zinc-300 leading-relaxed text-sm">
+                      {card.text}
+                    </p>
+                  </div>
+                </div>
+
+                {/* ── Desktop layout: text left, image right ── */}
+                <div className="hidden md:flex flex-row h-full gap-6 px-6 pb-6">
+                  <div className="w-1/2 flex flex-col justify-end">
+                    <p className="text-zinc-400 leading-relaxed text-base">
+                      {card.text}
+                    </p>
+                  </div>
+                  <div className="w-1/2 relative rounded-xl overflow-hidden bg-zinc-800">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      className="object-cover"
+                      sizes="50vw"
+                    />
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
 
         </div>
+
       </div>
+
     </section>
-  );
-}
 
-function CardLayout({ card }: { card: typeof CARDS[0] }) {
-  return (
-    <div className="flex w-full h-full gap-8">
-      <div className="w-1/2 flex flex-col justify-between py-4">
-        <div>
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: card.color }} />
-            <h2 className="text-4xl font-bold text-white">{card.title}</h2>
-          </div>
-          <p className="text-zinc-400 leading-relaxed text-lg">{card.text}</p>
-        </div>
-      </div>
-      <div className="w-1/2 relative rounded-2xl overflow-hidden bg-zinc-800">
-        <Image src={card.image} alt={card.title} fill className="object-cover" />
-      </div>
-    </div>
   );
+
 }
