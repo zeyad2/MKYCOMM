@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export default function OurStorySection() {
   return (
@@ -9,81 +10,50 @@ export default function OurStorySection() {
         <div className="mx-auto px-[120px] max-w-[1440px] py-[56px]">
 
           {/* Section Header */}
-          <div className="flex gap-[12px] items-center mb-[32px]">
+          <RevealOnScroll animation="fade-up" className="flex gap-[12px] items-center mb-[32px]">
             <span className="w-[33px] h-[32px] rounded-full bg-[#FFE70B] flex-shrink-0" />
             <p className="font-montserrat font-bold text-[36px] leading-[1.05] text-white m-0">
               Our Story
             </p>
-          </div>
+          </RevealOnScroll>
 
           {/* Images Row */}
           <div className="flex gap-[24px] items-start mb-[32px]">
-
-            {/* Left column – no vertical offset */}
-            <div className="flex-1">
+            <RevealOnScroll animation="fade-up" delay={0} className="flex-1">
               <div className="h-[650px] rounded-[16px] overflow-hidden relative">
-                <Image
-                  src="/our-story1.png"
-                  alt="Our Story – Image 1"
-                  fill
-                  className="object-cover"
-                />
+                <Image src="/our-story1.png" alt="Our Story – Image 1" fill className="object-cover" />
               </div>
-            </div>
+            </RevealOnScroll>
 
-            {/* Middle column – 80px offset */}
-            <div className="flex-1 pt-[80px]">
+            <RevealOnScroll animation="fade-up" delay={0.15} className="flex-1 pt-[80px]">
               <div className="h-[650px] rounded-[16px] overflow-hidden relative">
-                <Image
-                  src="/our-story-2.png"
-                  alt="Our Story – Image 2"
-                  fill
-                  className="object-cover"
-                />
+                <Image src="/our-story-2.png" alt="Our Story – Image 2" fill className="object-cover" />
               </div>
-            </div>
+            </RevealOnScroll>
 
-            {/* Right column – no vertical offset */}
-            <div className="flex-1">
+            <RevealOnScroll animation="fade-up" delay={0.3} className="flex-1">
               <div className="h-[650px] rounded-[16px] overflow-hidden relative">
-                <Image
-                  src="/our-story-3.png"
-                  alt="Our Story – Image 3"
-                  fill
-                  className="object-cover"
-                />
+                <Image src="/our-story-3.png" alt="Our Story – Image 3" fill className="object-cover" />
               </div>
-            </div>
-
+            </RevealOnScroll>
           </div>
 
           {/* Stats + Body Text Row */}
           <div className="flex gap-[24px] items-start">
-
-            {/* Left – stats */}
-            <div className="flex-1">
+            <RevealOnScroll animation="fade-up" delay={0} className="flex-1">
               <div className="flex items-start">
                 <div className="flex-1 flex flex-col gap-[4px]">
-                  <p className="font-montserrat font-normal text-[16px] leading-[1.05] text-[#797979] m-0">
-                    Founded in
-                  </p>
-                  <p className="font-montserrat font-medium text-[20px] leading-[1.05] text-white m-0">
-                    2019
-                  </p>
+                  <p className="font-montserrat font-normal text-[16px] leading-[1.05] text-[#797979] m-0">Founded in</p>
+                  <p className="font-montserrat font-medium text-[20px] leading-[1.05] text-white m-0">2019</p>
                 </div>
                 <div className="flex-1 flex flex-col gap-[4px]">
-                  <p className="font-montserrat font-normal text-[16px] leading-[1.05] text-[#797979] m-0">
-                    Location
-                  </p>
-                  <p className="font-montserrat font-medium text-[20px] leading-[1.05] text-white m-0">
-                    Cairo, Egypt
-                  </p>
+                  <p className="font-montserrat font-normal text-[16px] leading-[1.05] text-[#797979] m-0">Location</p>
+                  <p className="font-montserrat font-medium text-[20px] leading-[1.05] text-white m-0">Cairo, Egypt</p>
                 </div>
               </div>
-            </div>
+            </RevealOnScroll>
 
-            {/* Right – body text */}
-            <div className="w-[800px] shrink-0 flex flex-col gap-0">
+            <RevealOnScroll animation="slide-left" delay={0.15} className="w-[800px] shrink-0 flex flex-col gap-0">
               <p className="font-montserrat font-normal text-[20px] leading-[1.5] text-[#797979] m-0">
                 In 2019, MKYCOMM took its first true step. Grounded in a belief that brands should be understood before they are styled, and that communication must be native, nuanced, and rooted in real context.
               </p>
@@ -97,8 +67,7 @@ export default function OurStorySection() {
               <p className="font-montserrat font-normal text-[20px] leading-[1.5] text-[#797979] m-0">
                 Our story is still being written, guided by depth, discipline, and a responsibility to move culture forward.
               </p>
-            </div>
-
+            </RevealOnScroll>
           </div>
 
         </div>
@@ -108,64 +77,40 @@ export default function OurStorySection() {
       <div className="lg:hidden p-[24px]">
 
         {/* Section Header */}
-        <div className="flex gap-[4px] items-center mb-[24px]">
+        <RevealOnScroll animation="fade-up" className="flex gap-[4px] items-center mb-[24px]">
           <span className="w-[10px] h-[10px] rounded-full bg-[#FFE70B] flex-shrink-0" />
-          <p className="font-montserrat font-bold text-[18px] leading-[1.05] text-white m-0">
-            Our Story
-          </p>
-        </div>
+          <p className="font-montserrat font-bold text-[18px] leading-[1.05] text-white m-0">Our Story</p>
+        </RevealOnScroll>
 
-        {/* Images Row – two columns */}
+        {/* Images Row */}
         <div className="flex gap-[16px] items-start mb-[24px]">
-
-          {/* Left – 32px offset */}
-          <div className="flex-1 pt-[32px]">
+          <RevealOnScroll animation="fade-up" delay={0.1} className="flex-1 pt-[32px]">
             <div className="h-[280px] rounded-[8px] overflow-hidden relative">
-              <Image
-                src="/our-story1.png"
-                alt="Our Story – Image 1"
-                fill
-                className="object-cover"
-              />
+              <Image src="/our-story1.png" alt="Our Story – Image 1" fill className="object-cover" />
             </div>
-          </div>
+          </RevealOnScroll>
 
-          {/* Right – no offset */}
-          <div className="flex-1">
+          <RevealOnScroll animation="fade-up" delay={0.2} className="flex-1">
             <div className="h-[280px] rounded-[8px] overflow-hidden relative">
-              <Image
-                src="/our-story-2.png"
-                alt="Our Story – Image 2"
-                fill
-                className="object-cover"
-              />
+              <Image src="/our-story-2.png" alt="Our Story – Image 2" fill className="object-cover" />
             </div>
-          </div>
-
+          </RevealOnScroll>
         </div>
 
         {/* Stats */}
-        <div className="flex items-start mb-[16px] w-[216px]">
+        <RevealOnScroll animation="fade-up" className="flex items-start mb-[16px] w-[216px]">
           <div className="flex-1 flex flex-col gap-[4px]">
-            <p className="font-montserrat font-normal text-[10px] leading-[1.05] text-[#797979] m-0">
-              Founded in
-            </p>
-            <p className="font-montserrat font-medium text-[10px] leading-[1.05] text-white m-0">
-              2019
-            </p>
+            <p className="font-montserrat font-normal text-[10px] leading-[1.05] text-[#797979] m-0">Founded in</p>
+            <p className="font-montserrat font-medium text-[10px] leading-[1.05] text-white m-0">2019</p>
           </div>
           <div className="flex-1 flex flex-col gap-[4px]">
-            <p className="font-montserrat font-normal text-[10px] leading-[1.05] text-[#797979] m-0">
-              Location
-            </p>
-            <p className="font-montserrat font-medium text-[10px] leading-[1.05] text-white m-0">
-              Cairo, Egypt
-            </p>
+            <p className="font-montserrat font-normal text-[10px] leading-[1.05] text-[#797979] m-0">Location</p>
+            <p className="font-montserrat font-medium text-[10px] leading-[1.05] text-white m-0">Cairo, Egypt</p>
           </div>
-        </div>
+        </RevealOnScroll>
 
         {/* Body Text */}
-        <div className="flex flex-col gap-0">
+        <RevealOnScroll animation="fade-up" delay={0.1} className="flex flex-col gap-0">
           <p className="font-montserrat font-normal text-[10px] leading-[1.5] text-[#797979] m-0">
             In 2019, MKYCOMM took its first true step. Grounded in a belief that brands should be understood before they are styled, and that communication must be native, nuanced, and rooted in real context.
           </p>
@@ -179,7 +124,7 @@ export default function OurStorySection() {
           <p className="font-montserrat font-normal text-[10px] leading-[1.5] text-[#797979] m-0">
             Our story is still being written, guided by depth, discipline, and a responsibility to move culture forward.
           </p>
-        </div>
+        </RevealOnScroll>
 
       </div>
 

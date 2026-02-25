@@ -1,4 +1,4 @@
-import { p } from "framer-motion/client";
+import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export default function MeetMKYCOMMHeroSection() {
   return (
@@ -7,7 +7,11 @@ export default function MeetMKYCOMMHeroSection() {
       <div className="hidden lg:flex flex-col items-start w-full px-8 xl:px-[120px] pt-[190px] xl:items-center">
         <div className="flex items-start w-full xl:w-[1200px] gap-[60px] h-[478px] pb-16">
           {/* Left Column - Heading with embedded video */}
-          <div className="shrink-0 w-[55%] xl:w-[680px] h-[414px]">
+          <RevealOnScroll
+            animation="fade-up"
+            delay={0.15}
+            className="shrink-0 w-[55%] xl:w-[680px] h-[414px]"
+          >
             <h1 className="font-montserrat font-bold text-white m-0 p-0 text-[62px] xl:text-[72px] leading-[1.51]">
               Meet MKYCOMM,
               <br />
@@ -27,21 +31,28 @@ export default function MeetMKYCOMMHeroSection() {
               <br />
               clarity becomes culture.
             </h1>
-          </div>
+          </RevealOnScroll>
 
           {/* Right Column - Description */}
-          <div className="flex flex-1 h-full items-end">
+          <RevealOnScroll
+            animation="fade-up"
+            delay={0.4}
+            className="flex flex-1 h-full items-end"
+          >
             <p className="font-montserrat font-normal text-white m-0 text-[20px] leading-[1.5]">
               We are a new-generation communications agency built on principle, driven by meaning, and dedicated to helping brands move with intelligence and intention.
             </p>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
 
       {/* Mobile Hero - visible below 1024px */}
       <div className="flex lg:hidden flex-col items-start w-full px-6 pt-[320px] pb-[206px]">
-        <div className="flex flex-col items-start w-full gap-8 pb-5">
-          {/* Heading with embedded video */}
+        <RevealOnScroll
+          animation="fade-up"
+          delay={0.2}
+          className="flex flex-col items-start w-full gap-8 pb-5"
+        >
           <h1 className="font-montserrat font-bold text-white m-0 p-0 text-[26px] leading-[1.51] w-[253px]">
             Meet MKYCOMM,
             <br />
@@ -62,11 +73,10 @@ export default function MeetMKYCOMMHeroSection() {
             clarity becomes culture.
           </h1>
 
-          {/* Description */}
           <p className="font-montserrat font-normal text-white m-0 text-xs leading-[1.5]">
             We are a new-generation communications agency built on principle, driven by meaning, and dedicated to helping brands move with intelligence and intention.
           </p>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

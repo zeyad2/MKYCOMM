@@ -1,5 +1,7 @@
 'use client';
 
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
 import AutoScroll from 'embla-carousel-auto-scroll';
@@ -16,6 +18,9 @@ const logos = [
 const loopedLogos = [...logos, ...logos, ...logos];
 
 export default function AwardsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: '0px 0px -50px 0px' });
+
   const [desktopRef] = useEmblaCarousel(
     { loop: true, dragFree: true, align: 'start', watchDrag: false },
     [AutoScroll({ speed: 4, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false })]
@@ -27,25 +32,35 @@ export default function AwardsSection() {
   );
 
   return (
-    <section className="bg-black overflow-hidden">
+    <section ref={sectionRef} className="bg-black overflow-hidden">
 
       {/* ── Desktop (lg+) ── */}
       <div className="hidden lg:block">
         <div className="mx-auto px-[120px] max-w-[1440px] pt-[56px]">
 
           {/* Yellow dot + heading */}
-          <div className="flex items-center gap-3 mb-8">
+          <motion.div
+            className="flex items-center gap-3 mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
             <span className="w-[33px] h-[32px] rounded-full bg-[#F5C842] flex-shrink-0" />
             <span className="font-montserrat font-bold text-[32px] leading-[1.19] text-white">
               Awards
             </span>
-          </div>
+          </motion.div>
 
           {/* Description */}
-          <p className="font-montserrat font-normal text-[15px] leading-[2] text-[#A3A3A3]">
+          <motion.p
+            className="font-montserrat font-normal text-[15px] leading-[2] text-[#A3A3A3]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
             Meet the heartbeat of each step along the way! A family of diverse talents and
             storytellers. Bounded with passion and love, breathing life into narratives.
-          </p>
+          </motion.p>
         </div>
 
         {/* Logo strip — full bleed, 99px tall */}
@@ -79,19 +94,27 @@ export default function AwardsSection() {
       <div className="lg:hidden">
         <div className="px-6 pt-6">
 
-          {/* Yellow dot + heading */}
-          <div className="flex items-center gap-[6px] mb-4">
+          <motion.div
+            className="flex items-center gap-[6px] mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
             <span className="w-[10px] h-[10px] rounded-full bg-[#F5C842] flex-shrink-0" />
             <span className="font-montserrat font-bold text-[16px] leading-[1.19] text-white">
               Awards
             </span>
-          </div>
+          </motion.div>
 
-          {/* Description */}
-          <p className="font-montserrat font-normal text-[12px] leading-[1.75] text-[#A3A3A3]">
+          <motion.p
+            className="font-montserrat font-normal text-[12px] leading-[1.75] text-[#A3A3A3]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
             Meet the heartbeat of each step along the way! A family of diverse talents and
             storytellers. Bounded with passion and love, breathing life into narratives.
-          </p>
+          </motion.p>
         </div>
 
         {/* Logo strip — full bleed, 27px tall */}

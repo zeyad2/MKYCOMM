@@ -1,17 +1,17 @@
 import Image from 'next/image';
+import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 type Logo = {
   src: string;
   alt: string;
-  dw: number; // desktop width (px)
-  dh: number; // desktop height (px)
-  mw: number; // mobile width (px)
-  mh: number; // mobile height (px)
-  dim?: boolean; // opacity-50
-  contain?: boolean; // object-contain instead of object-cover
+  dw: number;
+  dh: number;
+  mw: number;
+  mh: number;
+  dim?: boolean;
+  contain?: boolean;
 };
 
-// Three groups — each group is a desktop row AND a mobile column (same logos, different axis)
 const group1: Logo[] = [
   { src: '/clients/IBM 1.png',             alt: 'IBM',                   dw: 100, dh: 40, mw: 64, mh: 26, dim: true },
   { src: '/clients/Arabiat 1.png',         alt: 'Arabiat',               dw: 100, dh: 19, mw: 64, mh: 12 },
@@ -46,48 +46,44 @@ export default function OurClientsSection() {
     <section style={{ backgroundColor: '#0f0f0f' }} className="mt-[100px]">
 
       {/* ── Desktop (lg+) ── */}
-      <div className="hidden lg:block ">
-        <div className="mx-auto max-w-[1440px] px-[120px] py-[56px]">
+      <div className="hidden lg:block">
+        <div className="mx-auto max-w-[1440px] px-[40px] xl:px-[120px] py-[56px]">
           <div className="flex gap-[40px] items-start">
 
             {/* Left — title + description */}
-            <div className="flex-1 flex flex-col gap-[32px] min-w-0">
+            <RevealOnScroll animation="slide-right" className="w-[200px] xl:flex-1 shrink-0 flex flex-col gap-[32px]">
               <div className="flex gap-[12px] items-center">
-                <div
-                  className="rounded-full shrink-0 bg-[#000FFF]"
-                  style={{ width: 33, height: 32 }}
-                  aria-hidden="true"
-                />
-                <h2 className="font-montserrat font-bold text-[36px] leading-[1.05] text-white m-0">
-                  Clients
-                </h2>
+                <div className="rounded-full shrink-0 bg-[#000FFF]" style={{ width: 33, height: 32 }} aria-hidden="true" />
+                <h2 className="font-montserrat font-bold text-[36px] leading-[1.05] text-white m-0">Clients</h2>
               </div>
               <p className="font-montserrat font-normal text-[20px] leading-[1.5] text-[#797979] m-0">
                 MKYCOMM clients are our partners in our success journey. Expressing their vision
                 to the world is what keeps us on top.
               </p>
-            </div>
+            </RevealOnScroll>
 
-            {/* Right — logo grid: 3 rows × 6 logos */}
-            <div className="w-[858px] shrink-0 flex flex-col gap-[48px]">
+            {/* Right — logo grid */}
+            <div className="w-full xl:w-[858px] shrink xl:shrink-0 flex flex-col gap-[48px]">
               {groups.map((group, gi) => (
-                <div key={gi} className="flex items-center justify-between h-[88px] w-full">
-                  {group.map((logo) => (
-                    <div
-                      key={logo.alt}
-                      className="relative shrink-0 flex items-center justify-center"
-                      style={{ width: logo.dw, height: logo.dh }}
-                    >
-                      <Image
-                        src={logo.src}
-                        alt={logo.alt}
-                        width={logo.dw}
-                        height={logo.dh}
-                        className={`pointer-events-none w-full h-full ${logo.contain ? 'object-contain' : 'object-cover'} ${logo.dim ? 'opacity-50' : ''}`}
-                      />
-                    </div>
-                  ))}
-                </div>
+                <RevealOnScroll key={gi} animation="fade-up" delay={gi * 0.12}>
+                  <div className="flex items-center justify-between h-[88px] w-full">
+                    {group.map((logo) => (
+                      <div
+                        key={logo.alt}
+                        className="relative flex items-center justify-center"
+                        style={{ width: logo.dw, height: logo.dh, maxWidth: logo.dw, flexShrink: 1 }}
+                      >
+                        <Image
+                          src={logo.src}
+                          alt={logo.alt}
+                          width={logo.dw}
+                          height={logo.dh}
+                          className={`pointer-events-none w-full h-full ${logo.contain ? 'object-contain' : 'object-cover'} ${logo.dim ? 'opacity-50' : ''}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </RevealOnScroll>
               ))}
             </div>
 
@@ -99,45 +95,41 @@ export default function OurClientsSection() {
       <div className="lg:hidden px-[24px] py-[36px]">
 
         {/* Header */}
-        <div className="flex flex-col gap-[16px] mb-[24px]">
+        <RevealOnScroll animation="fade-up" className="flex flex-col gap-[16px] mb-[24px]">
           <div className="flex gap-[4px] items-center">
-            <div
-              className="rounded-full shrink-0 bg-[#000FFF]"
-              style={{ width: 10, height: 10 }}
-              aria-hidden="true"
-            />
-            <h2 className="font-montserrat font-bold text-[18px] leading-[1.05] text-white m-0">
-              Clients
-            </h2>
+            <div className="rounded-full shrink-0 bg-[#000FFF]" style={{ width: 10, height: 10 }} aria-hidden="true" />
+            <h2 className="font-montserrat font-bold text-[18px] leading-[1.05] text-white m-0">Clients</h2>
           </div>
           <p className="font-montserrat font-normal text-[10px] leading-[1.5] text-[#797979] m-0">
             MKYCOMM clients are our partners in our success journey. Expressing their vision
             to the world is what keeps us on top.
           </p>
-        </div>
+        </RevealOnScroll>
 
         {/* 3 columns × 6 logos */}
-        <div className="flex gap-[24px] items-start">
-          {groups.map((group, gi) => (
-            <div key={gi} className="flex-1 flex flex-col gap-[31px] items-center min-w-0">
-              {group.map((logo) => (
-                <div
-                  key={logo.alt}
-                  className="relative shrink-0 flex items-center justify-center"
-                  style={{ width: logo.mw, height: logo.mh }}
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    width={logo.mw}
-                    height={logo.mh}
-                    className={`pointer-events-none w-full h-full ${logo.contain ? 'object-contain' : 'object-cover'} ${logo.dim ? 'opacity-50' : ''}`}
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <RevealOnScroll animation="fade-up" delay={0.1}>
+          <div className="flex gap-[24px] items-start">
+            {groups.map((group, gi) => (
+              <div key={gi} className="flex-1 flex flex-col gap-[31px] items-center min-w-0">
+                {group.map((logo) => (
+                  <div
+                    key={logo.alt}
+                    className="relative shrink-0 flex items-center justify-center"
+                    style={{ width: logo.mw, height: logo.mh }}
+                  >
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      width={logo.mw}
+                      height={logo.mh}
+                      className={`pointer-events-none w-full h-full ${logo.contain ? 'object-contain' : 'object-cover'} ${logo.dim ? 'opacity-50' : ''}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </RevealOnScroll>
 
       </div>
 

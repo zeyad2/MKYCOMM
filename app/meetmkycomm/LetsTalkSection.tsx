@@ -1,11 +1,13 @@
 import Image from 'next/image';
 import LetsTalkButton from '@/components/ui/LetsTalkButton';
+import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export default function LetsTalkSection() {
   return (
     <section className="bg-black">
 
 
+      <RevealOnScroll animation="fade-up">
       <div className="relative w-full bg-black overflow-hidden mt-25 mb-25">
         <div className="w-full flex items-center justify-center ltalk-text-section">
           <h2 className="font-montserrat font-bold text-white text-center ltalk-heading">
@@ -26,8 +28,9 @@ export default function LetsTalkSection() {
           </h2>
         </div>
       </div>
+      </RevealOnScroll>
 
-  
+      <RevealOnScroll animation="fade-in" delay={0.1}>
       <div className="relative w-full overflow-hidden ltalk-bg-container">
 
         {/* Background image */}
@@ -57,6 +60,7 @@ export default function LetsTalkSection() {
           <LetsTalkButton className="font-montserrat font-bold text-white ltalk-cta-text" />
         </div>
       </div>
+      </RevealOnScroll>
 
       {/* ── Responsive styles ── */}
       <style dangerouslySetInnerHTML={{ __html: `

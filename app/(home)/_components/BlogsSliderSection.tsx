@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useCallback, useState, useEffect } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useInView, animate } from 'framer-motion';
 import BlogCard from '@/components/ui/BlogCard';
 
 interface BlogPost {
@@ -72,7 +72,7 @@ export default function BlogsSliderSection({
 }: BlogsSliderSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
+  const isInView = useInView(sectionRef, { once: true, margin: '0px' });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -112,28 +112,24 @@ export default function BlogsSliderSection({
     const currentScroll = container.scrollLeft;
     const maxScroll = container.scrollWidth - container.clientWidth;
 
-    let scrollAmount: number;
+    let targetScroll: number;
 
     if (direction === 'right') {
-      // Calculate scroll to show next 2 cards
-      scrollAmount = CARDS_PER_VIEW * CARD_WITH_GAP;
-
-      // On last slide, scroll to end (showing only full cards)
+      const scrollAmount = CARDS_PER_VIEW * CARD_WITH_GAP;
       const newScroll = currentScroll + scrollAmount;
-      if (newScroll >= maxScroll - CARD_WIDTH / 2) {
-        scrollAmount = maxScroll - currentScroll;
-      }
-
+      targetScroll = newScroll >= maxScroll - CARD_WIDTH / 2 ? maxScroll : newScroll;
       setCurrentIndex(prev => Math.min(prev + CARDS_PER_VIEW, posts.length - 1));
     } else {
-      // Scroll left by 2 cards
-      scrollAmount = CARDS_PER_VIEW * CARD_WITH_GAP;
+      targetScroll = Math.max(0, currentScroll - CARDS_PER_VIEW * CARD_WITH_GAP);
       setCurrentIndex(prev => Math.max(prev - CARDS_PER_VIEW, 0));
     }
 
-    container.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth',
+    animate(currentScroll, targetScroll, {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (value) => {
+        if (scrollRef.current) scrollRef.current.scrollLeft = value;
+      },
     });
   }, [posts.length]);
 
@@ -238,20 +234,14 @@ export default function BlogsSliderSection({
               }}
             >
               {posts.map((post, index) => (
-                <motion.div
+                <BlogCard
                   key={index}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <BlogCard
-                    tag={post.tag}
-                    title={post.title}
-                    date={post.date}
-                    description={post.description}
-                    href={post.href}
-                  />
-                </motion.div>
+                  tag={post.tag}
+                  title={post.title}
+                  date={post.date}
+                  description={post.description}
+                  href={post.href}
+                />
               ))}
             </div>
           </motion.div>

@@ -9,6 +9,7 @@ import OurClientsSection from './OurClientsSection';
 import OurMagazineSection from './OurMagazineSection';
 import OurStorySection from './OurStorySection';
 import LetsTalkSection from './LetsTalkSection';
+import TaglinesSection from './TaglinesSection';
 
 export const metadata = {
   title: 'Meet MKYCOMM - Where clarity becomes culture',
@@ -22,6 +23,7 @@ export default function MeetMKYCOMM() {
         <Navbar />
         <MeetMKYCOMMHeroSection />
       </div>
+      <TaglinesSection />
       <ValuesSection />
       <OurStorySection />
       <OurFounderSection />

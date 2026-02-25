@@ -10,7 +10,7 @@ const navItems = [
   { label: 'Our Work', href: '#work' },
   { label: 'Our Savvy', href: '#savvy' },
   { label: 'Careers', href: '#careers' },
-  { label: 'Blogs', href: '#blogs' },
+  { label: 'Blogs', href: '/blogs' },
   { label: "Let's Talk", href: '#letstalk' },
 ];
 
@@ -62,7 +62,7 @@ export default function Navbar() {
       </header>
 
       {/* Desktop Navigation - fixed just below hero text, stays as you scroll */}
-      <nav className="hidden lg:flex fixed top-[680px] left-1/2 -translate-x-1/2 z-30">
+      <nav className="hidden lg:flex fixed top-[65vh] left-1/2 -translate-x-1/2 z-30">
         <div className="flex items-center rounded-[71px] px-6 h-[52px] bg-nav-bg backdrop-blur-sm">
           {navItems.map((item) => (
             <Link
